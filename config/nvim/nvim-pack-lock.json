@@ -33,9 +33,17 @@
       "rev": "8ed483ebaea4610c4b5e7b0fcc28854225946ddd",
       "src": "https://github.com/nvim-mini/mini.extra"
     },
+    "mini.hipatterns": {
+      "rev": "012ae1f3070ad47973d09c730091be2ee4bef09c",
+      "src": "https://github.com/nvim-mini/mini.hipatterns"
+    },
     "mini.icons": {
       "rev": "fc90b3925a2a68282be06e28cfe0cbb366c75dad",
       "src": "https://github.com/nvim-mini/mini.icons"
+    },
+    "mini.indentscope": {
+      "rev": "9cc15a46d5082ee75b921b6be8c1f7784da7eea9",
+      "src": "https://github.com/nvim-mini/mini.indentscope"
     },
     "mini.pairs": {
       "rev": "eea81afc1b4de898de9bb310c2225f9225fd42b9",

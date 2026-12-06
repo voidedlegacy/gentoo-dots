@@ -1,28 +1,36 @@
 -- [dashboard] ----------------------------------------------------------------
--- plugin-free start screen: gt3 rs side profile, a few actions, startup time.
+-- plugin-free start screen: gentoo swirl, a few actions, startup time.
 -- shows when nvim starts with no file args; `:Dashboard` reopens it.
 
 local M = {}
 
-local car = {
-	[==[                                                     ____________________ ]==],
-	[==[                                                    [____________________]]==],
-	[==[                            _.--""""""""""--._          ||          ||    ]==],
-	[==[                       _.-"`  |    |        `"-._       ||          ||    ]==],
-	[==[                  _.-"`       |    |             `"-.___||__________||___ ]==],
-	[==[           __.--"`____________|____|_____________________________________`\]==],
-	[==[       _.-"   .-""""-.     |       |      |               .-""""-.     ._  |]==],
-	[==[     ."     .'  .--.  '.   |       |      |             .'  .--.  '.   |_| |]==],
-	[==[    |______/   /    \   \__|_______|______|____________/   /    \   \______|]==],
-	[==[    `-----|   |  ()  |   |----------------------------|   |  ()  |   |---' ]==],
-	[==[           \   \    /   /                              \   \    /   /     ]==],
-	[==[            '.  '--'  .'                                '.  '--'  .'      ]==],
-	[==[              '-....-'                                    '-....-'        ]==],
+local art = {
+	[==[         -/oyddmdhs+:.                ]==],
+	[==[     -odNMMMMMMMMNNmhy+-`             ]==],
+	[==[   -yNMMMMMMMMMMMNNNmmdhy+-           ]==],
+	[==[ `omMMMMMMMMMMMMNmdmmmmddhhy/`        ]==],
+	[==[ omMMMMMMMMMMMNhhyyyohmdddhhhdo`      ]==],
+	[==[.ydMMMMMMMMMMdhs++so/smdddhhhhdm+`    ]==],
+	[==[ oyhdmNMMMMMMMNdyooydmddddhhhhyhNd.   ]==],
+	[==[  :oyhhdNNMMMMMMMNNNmmdddhhhhhyymMh   ]==],
+	[==[    .:+sydNMMMMMNNNmmmdddhhhhhhmMmy   ]==],
+	[==[       /mMMMMMMNNNmmmdddhhhhhmMNhs:   ]==],
+	[==[    `oNMMMMMMMNNNmmmddddhhdmMNhs+`    ]==],
+	[==[  `sNMMMMMMMMNNNmmmdddddmNMmhs/.      ]==],
+	[==[ /NMMMMMMMMNNNNmmmdddmNMNdso:`        ]==],
+	[==[+MMMMMMMNNNNNmmmmdmNMNdso/-           ]==],
+	[==[yMMNNNNNNNmmmmmNNMmhs+/-`             ]==],
+	[==[/hMMNNNNNNNNMNdhs++/-`                ]==],
+	[==[`/ohdmmddhys+++/:.`                   ]==],
+	[==[  `-//////:--.                        ]==],
 }
 
--- column ranges (0-based, end exclusive) drawn in the wheel colour
-local wheels = { { 10, 26 }, { 54, 71 } }
-local wheel_rows = { [7] = true, [8] = true, [9] = true, [10] = true, [11] = true, [12] = true, [13] = true }
+-- each glyph's density picks a shade, so the swirl reads as lit from the top-left
+local shade = {}
+for c in ("MN"):gmatch(".") do shade[c] = "DashboardArtHi" end
+for c in ("md"):gmatch(".") do shade[c] = "DashboardArtMid" end
+for c in ("hy"):gmatch(".") do shade[c] = "DashboardArtLow" end
+for c in ("so+/:-.`"):gmatch(".") do shade[c] = "DashboardArtEdge" end
 
 local actions = {
 	{ key = "f", icon = "󰈞", label = "find file", cmd = "Pick files" },
@@ -31,7 +39,7 @@ local actions = {
 	{ key = "e", icon = "󰉋", label = "explore", cmd = "Oil --float --preview" },
 	{ key = "l", icon = "󰊢", label = "lazygit", cmd = "LazyGit" },
 	{ key = "o", icon = "󰄬", label = "agenda", cmd = "Org agenda" },
-	{ key = "u", icon = "󰚰", label = "update plugins", cmd = "lua vim.pack.update()" },
+	{ key = "u", icon = "󰚰", label = "emerge --sync", cmd = "lua vim.pack.update()" },
 	{ key = "q", icon = "󰩈", label = "quit", cmd = "qa" },
 }
 
@@ -40,13 +48,14 @@ local ns = vim.api.nvim_create_namespace("dashboard")
 local function set_hls()
 	local hl = vim.api.nvim_set_hl
 	local get = function(name) return vim.api.nvim_get_hl(0, { name = name, link = false }) end
-	local accent = get("Statement").fg or get("ErrorMsg").fg
-	hl(0, "DashboardCar", { fg = get("Normal").fg })
-	hl(0, "DashboardWing", { fg = get("Normal").fg, bold = true })
-	hl(0, "DashboardWheel", { fg = get("LineNr").fg })
-	hl(0, "DashboardTitle", { fg = accent, bold = true })
-	hl(0, "DashboardKey", { fg = accent, bold = true })
-	hl(0, "DashboardIcon", { fg = get("Function").fg })
+	-- gentoo purples (official #54487a / #61538d / #dddaec, plus two in-betweens)
+	hl(0, "DashboardArtHi", { fg = "#dddaec", bold = true })
+	hl(0, "DashboardArtMid", { fg = "#a99bd8" })
+	hl(0, "DashboardArtLow", { fg = "#7b68c4" })
+	hl(0, "DashboardArtEdge", { fg = "#61538d" })
+	hl(0, "DashboardTitle", { fg = "#a99bd8", bold = true })
+	hl(0, "DashboardKey", { fg = "#a99bd8", bold = true })
+	hl(0, "DashboardIcon", { fg = "#7b68c4" })
 	hl(0, "DashboardLabel", { fg = get("Normal").fg })
 	hl(0, "DashboardDim", { fg = get("Comment").fg })
 end
@@ -60,8 +69,8 @@ local function render(buf, win)
 	local width = vim.api.nvim_win_get_width(win)
 	local height = vim.api.nvim_win_get_height(win)
 	local art_w = 0
-	for _, l in ipairs(car) do art_w = math.max(art_w, vim.fn.strdisplaywidth(l)) end
-	local show_car = width >= art_w + 2
+	for _, l in ipairs(art) do art_w = math.max(art_w, vim.fn.strdisplaywidth(l)) end
+	local show_art = width >= art_w + 2 and height >= #art + 12
 
 	local lines, marks = {}, {}
 	local function add(text, hls)
@@ -73,25 +82,26 @@ local function render(buf, win)
 		end
 	end
 
-	-- car
+	-- swirl: run-length the shade groups along each row
 	local art_pad = math.floor((width - art_w) / 2)
-	if show_car then
-		for i, l in ipairs(car) do
-			local row = string.rep(" ", art_pad) .. l
-			local hls = { { art_pad, art_pad + #l, i <= 2 and "DashboardWing" or "DashboardCar" } }
-			if wheel_rows[i] then
-				for _, r in ipairs(wheels) do
-					table.insert(hls, { art_pad + r[1], art_pad + r[2], "DashboardWheel" })
+	if show_art then
+		for _, l in ipairs(art) do
+			local hls, run_start, run_grp = {}, nil, nil
+			for i = 1, #l + 1 do
+				local g = shade[l:sub(i, i)]
+				if g ~= run_grp then
+					if run_grp then table.insert(hls, { art_pad + run_start - 1, art_pad + i - 1, run_grp }) end
+					run_start, run_grp = i, g
 				end
 			end
-			add(row, hls)
+			add(string.rep(" ", art_pad) .. l, hls)
 		end
 		add("")
 	end
 
-	local title, tp = center("G T 3   R S", width)
+	local title, tp = center("G E N T O O", width)
 	add(title, { { tp, #title, "DashboardTitle" } })
-	local sub, sp = center("墨  ink & seal red", width)
+	local sub, sp = center("built from source, by hand", width)
 	add(sub, { { sp, #sub, "DashboardDim" } })
 	add("")
 
@@ -120,7 +130,7 @@ local function render(buf, win)
 	add("")
 	local ms = M.startup_ms and string.format("%.1f ms", M.startup_ms) or "—"
 	local plugins = #vim.pack.get()
-	local foot, fp = center(string.format("0-100 in %s  ·  %d plugins  ·  nvim %s", ms, plugins,
+	local foot, fp = center(string.format("emerged in %s  ·  %d packages  ·  nvim %s", ms, plugins,
 		tostring(vim.version())), width)
 	add(foot, { { fp, #foot, "DashboardDim" } })
 
@@ -137,7 +147,7 @@ local function render(buf, win)
 	end
 
 	-- park the cursor on the first action key
-	local first = top + (show_car and #car + 1 or 0) + 4
+	local first = top + (show_art and #art + 1 or 0) + 4
 	local l = lines[first] or ""
 	local c = l:find("%[") or 1
 	pcall(vim.api.nvim_win_set_cursor, win, { first, c - 1 })

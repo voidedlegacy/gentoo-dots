@@ -3,12 +3,12 @@
   "logo": {
     "type": "file",
     "source": "~/.config/fastfetch/logo.txt",
-    "color": { "1": "38;2;136;187;136", "2": "38;2;74;110;74", "3": "38;2;247;202;136" },
+    "color": { "1": "38;2;122;162;247", "2": "38;2;61;89;161", "3": "38;2;187;154;247" },
     "padding": { "top": 1, "right": 3 }
   },
   "display": {
     "separator": "  ",
-    "color": { "keys": "green", "title": "white" },
+    "color": { "keys": "blue", "title": "white" },
     "key": { "width": 10 }
   },
   "modules": [

@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# snip — Snipping Tool-style screenshots for Hyprland
+# usage: snip [region|window|screen]   (default: region)
+# Copies to clipboard AND saves to ~/Pictures/Screenshots.
+set -o pipefail
+
+mode="${1:-region}"
+dir="${SNIP_DIR:-$HOME/Pictures/Screenshots}"
+mkdir -p "$dir"
+file="$dir/Screenshot_$(date +%Y-%m-%d_%H-%M-%S).png"
+
+case "$mode" in
+  region)
+    geom="$(slurp -d)" || exit 0          # Esc cancels quietly
+    ;;
+  window)
+    # click a window to capture it (Esc cancels)
+    geom="$(hyprctl -j clients | jq -r --argjson ws "$(hyprctl -j monitors | jq '[.[].activeWorkspace.id]')" \
+      '.[] | select(.workspace.id as $id | $ws | index($id)) | select(.hidden | not)
+           | "\(.at[0]),\(.at[1]) \(.size[0])x\(.size[1])"' | slurp -r)" || exit 0
+    ;;
+  screen)
+    # the monitor the mouse is on
+    geom="$(hyprctl -j monitors | jq -r '.[] | select(.focused) | "\(.x),\(.y) \((.width/.scale)|floor)x\((.height/.scale)|floor)"')"
+    ;;
+  *)
+    echo "usage: snip [region|window|screen]" >&2; exit 1 ;;
+esac
+
+[ -n "$geom" ] || exit 0
+sleep 0.1   # let the slurp overlay fade before capturing
+
+if grim -g "$geom" "$file"; then
+  wl-copy --type image/png < "$file"
+  notify-send -a snip -i "$file" "Screenshot captured" "Copied to clipboard\n${file/#$HOME/\~}"
+else
+  notify-send -a snip -u critical "Screenshot failed"
+  exit 1
+fi

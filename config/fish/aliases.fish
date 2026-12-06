@@ -27,9 +27,10 @@ abbr rsync -a "rsync -havzP --stats"
 abbr cow ="~/projects/cli/cow-tools/main.lua"
 alias freload="source ~/.config/fish/config.fish"
 if type -q eza
-    abbr ls "eza -a"
-    abbr l "eza -a"
-    abbr ll "eza -l"
+    abbr ls "eza -a --icons=auto --group-directories-first"
+    abbr l "eza -a --icons=auto --group-directories-first"
+    abbr ll "eza -la --icons=auto --group-directories-first --git --header --time-style=relative"
+    abbr lt "eza --tree --level=2 --icons=auto --group-directories-first"
 else
     abbr ls 'ls --color=auto -A'
     abbr l 'ls --color=auto -A'

@@ -1,26 +1,108 @@
+/* Floating "islands" theme — Tokyo Night palette */
+@define-color bg       rgba(26, 27, 38, 0.82);
+@define-color surface  #1f2335;
+@define-color border   rgba(122, 162, 247, 0.20);
+@define-color fg       #c0caf5;
+@define-color dim      #565f89;
+@define-color green    #9ece6a;
+@define-color blue     #7aa2f7;
+@define-color yellow   #e0af68;
+@define-color purple   #bb9af7;
+@define-color cyan     #7dcfff;
+@define-color red      #f7768e;
+
 * {
-  font-family: "Maple Mono NF";
+  font-family: "GeistMono Nerd Font Propo", "Maple Mono NF";
   font-size: 16px;
+  font-weight: 600;
   border: none;
   border-radius: 0;
   min-height: 0;
 }
-window#waybar { background: #101010; color: #d0d0d0; }
 
-#clock       { padding: 0 6px 0 8px; }
-#custom-sep  { color: #505050; padding: 0 2px; }
-#tray        { padding: 0 6px; }
+window#waybar {
+  background: transparent;
+  color: @fg;
+}
 
-#workspaces button        { padding: 0 4px; color: #505050; background: transparent; }
-#workspaces button.active { color: #88bb88; }
-#workspaces button.urgent { color: #ab4642; }
-#workspaces button:hover  { color: #d0d0d0; background: transparent; box-shadow: none; }
+tooltip {
+  background: @surface;
+  border: 1px solid @dim;
+  border-radius: 10px;
+}
+tooltip label { color: @fg; padding: 4px; }
 
-#network, #temperature, #cpu, #memory, #pulseaudio { padding: 0 6px; }
-#network     { color: #7cafc2; }
-#temperature { color: #f7ca88; }
-#temperature.critical { color: #ab4642; }
-#cpu         { color: #ba8baf; }
-#memory      { color: #7cafc2; }
-#pulseaudio  { color: #86c1b9; }
-#custom-power { color: #ab4642; padding: 0 8px 0 6px; }
+/* ---------- islands ---------- */
+#custom-logo,
+#workspaces,
+#tray,
+#window,
+#stats,
+#pulseaudio,
+#clock,
+#custom-power {
+  background: @bg;
+  border: 1px solid @border;
+  border-radius: 12px;
+  padding: 0 12px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+/* hide empty islands */
+#tray.empty,
+window#waybar.empty #window { background: transparent; border: none; box-shadow: none; }
+
+#custom-logo {
+  color: @blue;
+  font-size: 17px;
+  padding: 0 14px 0 11px;
+}
+
+/* ---------- workspaces ---------- */
+#workspaces { padding: 0 6px; }
+#workspaces button {
+  color: @dim;
+  background: transparent;
+  padding: 0 5px;
+  border-radius: 8px;
+  transition: all 0.25s ease;
+}
+#workspaces button.active {
+  color: @blue;
+  padding: 0 10px;
+}
+#workspaces button.urgent { color: @red; }
+#workspaces button:hover {
+  color: @fg;
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: none;
+}
+
+#window { color: @fg; font-weight: 500; }
+
+/* ---------- stats group ---------- */
+#network, #temperature, #cpu, #memory { padding: 0 6px; }
+#network     { color: @blue; }
+#temperature { color: @yellow; }
+#temperature.critical { color: @red; animation: blink 1s steps(2) infinite; }
+#cpu         { color: @purple; }
+#memory      { color: @cyan; }
+
+#pulseaudio       { color: @cyan; }
+#pulseaudio.muted { color: @dim; }
+
+#clock { color: @yellow; }
+
+#custom-power {
+  color: @red;
+  padding: 0 14px 0 12px;
+  transition: all 0.2s ease;
+}
+#custom-power:hover {
+  background: @red;
+  color: #1a1b26;
+}
+
+@keyframes blink {
+  to { color: @fg; }
+}

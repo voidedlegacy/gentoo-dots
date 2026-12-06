@@ -17,7 +17,16 @@ done
 backup "$HOME/.tmux.conf"; cp "$HERE/tmux.conf" "$HOME/.tmux.conf"
 
 mkdir -p "$HOME/Pictures"
-[ -f "$HOME/Pictures/wall.png" ] || cp "$HERE/wallpaper/wall.png" "$HOME/Pictures/wall.png"
+for w in "$HERE"/wallpaper/*; do
+  [ -f "$HOME/Pictures/$(basename "$w")" ] || cp "$w" "$HOME/Pictures/"
+done
+
+mkdir -p "$HOME/.local/bin"
+for b in "$HERE"/bin/*; do
+  backup "$HOME/.local/bin/$(basename "$b")"
+  install -m 755 "$b" "$HOME/.local/bin/"
+  echo "  installed bin/$(basename "$b")"
+done
 
 mkdir -p "$HOME/.local/share/icons/default"
 printf '[Icon Theme]\nInherits=macOS\n' > "$HOME/.local/share/icons/default/index.theme"
