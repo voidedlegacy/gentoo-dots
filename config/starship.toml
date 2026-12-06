@@ -1,0 +1,57 @@
+# ~/.config/starship.toml
+# Left side = your fish prompt. Right side = the Starship extras.
+# Icons use \u escapes so they survive copy-paste. Starship turns them into Nerd Font glyphs.
+
+add_newline = false
+command_timeout = 1000         # rustup's rustc can be slow on first call
+
+# yellow path · cyan duration · λ
+format = "$directory$cmd_duration $character"
+
+# extras live on the right so the left stays minimal
+right_format = "$git_branch$git_status$c$cmake$rust"
+
+[directory]
+style = "yellow"
+format = "[$path]($style)[$read_only]($read_only_style)"
+truncation_length = 3          # show the last 3 dirs in full
+fish_style_pwd_dir_length = 1  # earlier dirs get abbreviated, like prompt_pwd
+truncate_to_repo = false       # keep ~-based paths even inside git repos
+read_only = " "          # nf-fa-lock
+
+[cmd_duration]
+style = "cyan"
+format = "[ $duration]($style)"
+min_time = 2000                # only show if the command took 2s+
+
+[character]
+success_symbol = "[λ](white)"
+error_symbol = "[λ](red)"      # replaces your commented-out exit status
+vimcmd_symbol = "[λ](green)"
+
+# ── right side ─────────────────────────────
+
+[git_branch]
+symbol = " "             # nf-oct-git_branch
+style = "purple"
+format = "[$symbol$branch]($style)"   #  = nf-dev-git (git logo)
+
+[git_status]
+style = "red"
+format = "[ $all_status$ahead_behind]($style)"
+
+[c]
+symbol = " "             # nf-custom-c
+style = "blue"
+format = " [$symbol$version]($style)"
+
+[cmake]
+symbol = " "             # nf-dev-cmake
+style = "blue"
+format = " [$symbol$version]($style)"
+
+[rust]
+symbol = " "             # nf-dev-rust
+style = "red"
+format = " [$symbol$version]($style)"
+

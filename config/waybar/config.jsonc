@@ -1,0 +1,79 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 24,
+  "spacing": 0,
+  "modules-left": [
+    "clock",
+    "custom/sep",
+    "hyprland/workspaces",
+    "custom/sep",
+    "tray"
+  ],
+  "modules-center": [
+    "hyprland/window"
+  ],
+  "modules-right": [
+    "network",
+    "temperature",
+    "cpu",
+    "memory",
+    "pulseaudio",
+    "custom/sep",
+    "custom/power"
+  ],
+  "clock": {
+    "format": "{:%H:%M}",
+    "tooltip-format": "{:%A %d %B}"
+  },
+  "custom/sep": {
+    "format": "|",
+    "tooltip": false
+  },
+  "hyprland/workspaces": {
+    "format": "{id}",
+    "sort-by-number": true
+  },
+  "tray": {
+    "icon-size": 14,
+    "spacing": 6
+  },
+  "hyprland/window": {
+    "max-length": 80,
+    "separate-outputs": true
+  },
+  "network": {
+    "format-wifi": "󰖩",
+    "format-ethernet": "󰈀",
+    "format-disconnected": "󰖪",
+    "tooltip-format-wifi": "{essid} {signalStrength}%"
+  },
+  "temperature": {
+    "format": " {temperatureC}°C",
+    "critical-threshold": 85
+  },
+  "cpu": {
+    "format": " {usage}%",
+    "interval": 2
+  },
+  "memory": {
+    "format": " {percentage}%"
+  },
+  "pulseaudio": {
+    "format": "{icon} {volume}%",
+    "format-muted": "󰝟 muted",
+    "format-icons": {
+      "default": [
+        "",
+        "",
+        ""
+      ]
+    },
+    "on-click": "pavucontrol"
+  },
+  "custom/power": {
+    "format": "⏻",
+    "tooltip": false,
+    "on-click": "wlogout"
+  }
+}

@@ -1,0 +1,24 @@
+font=Maple Mono NF 11
+anchor=top-right
+margin=10
+padding=10,14
+width=360
+height=150
+border-size=2
+border-radius=0
+max-icon-size=32
+default-timeout=5000
+layer=overlay
+
+background-color=#101010
+text-color=#d0d0d0
+border-color=#88bb88
+progress-color=over #2b2b2b
+
+[urgency=low]
+border-color=#505050
+text-color=#b0b0b0
+
+[urgency=critical]
+border-color=#ab4642
+default-timeout=0

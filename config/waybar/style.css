@@ -1,0 +1,26 @@
+* {
+  font-family: "Maple Mono NF";
+  font-size: 16px;
+  border: none;
+  border-radius: 0;
+  min-height: 0;
+}
+window#waybar { background: #101010; color: #d0d0d0; }
+
+#clock       { padding: 0 6px 0 8px; }
+#custom-sep  { color: #505050; padding: 0 2px; }
+#tray        { padding: 0 6px; }
+
+#workspaces button        { padding: 0 4px; color: #505050; background: transparent; }
+#workspaces button.active { color: #88bb88; }
+#workspaces button.urgent { color: #ab4642; }
+#workspaces button:hover  { color: #d0d0d0; background: transparent; box-shadow: none; }
+
+#network, #temperature, #cpu, #memory, #pulseaudio { padding: 0 6px; }
+#network     { color: #7cafc2; }
+#temperature { color: #f7ca88; }
+#temperature.critical { color: #ab4642; }
+#cpu         { color: #ba8baf; }
+#memory      { color: #7cafc2; }
+#pulseaudio  { color: #86c1b9; }
+#custom-power { color: #ab4642; padding: 0 8px 0 6px; }
