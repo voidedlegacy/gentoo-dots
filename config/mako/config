@@ -10,15 +10,15 @@ max-icon-size=32
 default-timeout=5000
 layer=overlay
 
-background-color=#15181cee
-text-color=#d6d8cc
-border-color=#9fb07c
-progress-color=over #2a2f37
+background-color=#1a1b26ee
+text-color=#c0caf5
+border-color=#7aa2f7
+progress-color=over #283457
 
 [urgency=low]
-border-color=#5c6470
-text-color=#a8ab9f
+border-color=#565f89
+text-color=#a9b1d6
 
 [urgency=critical]
-border-color=#c8796b
+border-color=#f7768e
 default-timeout=0

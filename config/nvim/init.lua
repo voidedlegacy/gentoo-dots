@@ -3,7 +3,7 @@
 ---------------------------------
 
 local dashboard = require("dashboard") -- loaded first so its startup timer is honest
-vim.cmd.colorscheme("bark")
+vim.cmd.colorscheme("tokyonight")
 
 -- ui
 vim.o.scrolloff = 10
@@ -15,7 +15,6 @@ vim.o.pumheight = 15
 vim.o.shortmess = "CFOSWacoI" -- I: no intro, the dashboard replaces it
 vim.o.cursorline = true
 vim.o.cursorlineopt = "number" -- only the line number lights up
-vim.o.winborder = "single"
 vim.opt.fillchars = { eob = " ", fold = " ", foldopen = "▾", foldsep = " ", foldclose = "▸", diff = "╱" }
 
 -- completion
@@ -54,10 +53,7 @@ vim.o.wrap = true
 vim.o.breakindent = true
 vim.o.linebreak = true
 
-vim.diagnostic.config({
-	virtual_text = { prefix = "" },
-	float = { border = "single" },
-})
+require("polish").setup() -- borders, signs, diagnostics, split lines
 
 vim.filetype.add({
 	extension = {
@@ -300,7 +296,7 @@ do
 		callback = function()
 			vim.highlight.on_yank({
 				higroup = "IncSearch",
-				timeout = 40,
+				timeout = 150,
 			})
 		end,
 	})
@@ -361,6 +357,8 @@ do
 		"https://github.com/nvim-mini/mini.surround",
 		"https://github.com/nvim-mini/mini.extra",
 		"https://github.com/nvim-mini/mini.pick",
+		"https://github.com/nvim-mini/mini.indentscope",
+		"https://github.com/nvim-mini/mini.hipatterns",
 		-- [language] ---------------------------------------------------------------
 		"https://github.com/mason-org/mason.nvim",
 		"https://github.com/mason-org/mason-lspconfig.nvim",
@@ -379,6 +377,28 @@ do
 	require("mini.pairs").setup({})
 	require("mini.surround").setup({})
 
+	-- animated guide on the current scope only, no clutter on every level
+	require("mini.indentscope").setup({
+		symbol = "│",
+		options = { try_as_border = true },
+		draw = { delay = 60, animation = require("mini.indentscope").gen_animation.quadratic({ easing = "out", duration = 12, unit = "step" }) },
+	})
+	vim.api.nvim_create_autocmd("FileType", {
+		pattern = { "dashboard", "help", "oil", "mason", "org", "orgagenda", "terminal", "minipick" },
+		callback = function() vim.b.miniindentscope_disable = true end,
+	})
+
+	-- paint hex colours in place (handy when editing the colorschemes)
+	local hipatterns = require("mini.hipatterns")
+	hipatterns.setup({
+		highlighters = {
+			hex_color = hipatterns.gen_highlighter.hex_color({ style = "inline", inline_text = "● " }),
+			fixme = { pattern = "%f[%w]()FIXME()%f[%W]", group = "DiagnosticError" },
+			todo = { pattern = "%f[%w]()TODO()%f[%W]", group = "DiagnosticWarn" },
+			note = { pattern = "%f[%w]()NOTE()%f[%W]", group = "DiagnosticInfo" },
+		},
+	})
+
 	require("mini.align").setup({
 		mappings = {
 			start = "g$",
@@ -395,7 +415,7 @@ do
 	end)
 
 	local MiniPick = require("mini.pick")
-	MiniPick.setup()
+	MiniPick.setup({ window = require("polish").pick_window })
 	map({ "n", "x" }, "<leader><Tab>", "<cmd>Pick buffers<cr>")
 	map({ "n", "x" }, "<leader>f", "<cmd>Pick files<cr>")
 	map({ "n", "x" }, "<leader>/", "<cmd>Pick grep_live<cr>")
@@ -422,7 +442,8 @@ do
 			["g."] = { "actions.toggle_hidden", mode = "n" },
 			["g\\"] = { "actions.toggle_trash", mode = "n" },
 		},
-		float = { preview_split = "right" },
+		float = { preview_split = "right", padding = 3, border = "rounded" },
+		confirmation = { border = "rounded" },
 		preview_win = { update_on_cursor_moved = true },
 	})
 	map("n", "<leader>e", "<cmd>Oil --float --preview<cr>")
@@ -455,6 +476,8 @@ do
 	})
 
 	require("gitsigns").setup({
+		signs = require("polish").gitsigns_signs,
+		signs_staged = require("polish").gitsigns_signs,
 		on_attach = function(bufnr)
 			local gitsigns = require("gitsigns")
 
@@ -536,7 +559,7 @@ do
 		fuzzy = { implementation = "lua" },
 		signature = {
 			enabled = true,
-			window = { show_documentation = false },
+			window = { show_documentation = false, border = "rounded" },
 		},
 		keymap = {
 			preset = "default",
@@ -556,9 +579,12 @@ do
 			list = { selection = { preselect = false } },
 			documentation = {
 				auto_show = true,
-				window = { border = "single" },
+				window = { border = "rounded" },
 			},
+			ghost_text = { enabled = true },
 			menu = {
+				border = "rounded",
+				scrollbar = false,
 				auto_show = function()
 					return not vim.tbl_contains({ "markdown" }, vim.bo.filetype)
 				end,
