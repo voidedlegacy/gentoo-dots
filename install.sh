@@ -17,8 +17,14 @@ done
 backup "$HOME/.tmux.conf"; cp "$HERE/tmux.conf" "$HOME/.tmux.conf"
 
 mkdir -p "$HOME/Pictures"
+# top-level images go in ~/Pictures; folders (e.g. tokyonight/) in ~/Pictures/wallpapers
+mkdir -p "$HOME/Pictures/wallpapers"
 for w in "$HERE"/wallpaper/*; do
-  [ -f "$HOME/Pictures/$(basename "$w")" ] || cp "$w" "$HOME/Pictures/"
+  if [ -d "$w" ]; then
+    cp -r --update=none "$w" "$HOME/Pictures/wallpapers/"
+  else
+    [ -f "$HOME/Pictures/$(basename "$w")" ] || cp "$w" "$HOME/Pictures/"
+  fi
 done
 
 mkdir -p "$HOME/.local/bin"
