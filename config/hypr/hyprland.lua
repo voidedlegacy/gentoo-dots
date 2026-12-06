@@ -42,7 +42,7 @@ hl.on("hyprland.start", function()
 end)
 
 ---------------------------------------------------------------------------
--- LOOK (Bark, from if-not-nil's mango config)
+-- LOOK (Mistwood: slate, moss and mist; matched to ~/Pictures/wall.png)
 ---------------------------------------------------------------------------
 hl.config({
   general = {
@@ -50,24 +50,24 @@ hl.config({
     gaps_out = 10,
     border_size = 2,
     col = {
-      active_border = "rgb(88bb88)",
-      inactive_border = "rgb(202020)",
+      active_border = { colors = { "rgb(9fb07c)", "rgb(d4c48a)" }, angle = 45 },
+      inactive_border = "rgba(2a2f37cc)",
     },
     layout = "dwindle",
     resize_on_border = true,
   },
   decoration = {
-    rounding = 0,
+    rounding = 12,
     blur = {
       enabled = true, size = 5, passes = 2,
       noise = 0.02, brightness = 0.9, contrast = 0.9,
     },
-    shadow = { enabled = true, range = 10, color = "rgba(000000ff)" },
+    shadow = { enabled = true, range = 18, render_power = 3, color = "rgba(0a0c0eaa)" },
   },
   dwindle = { preserve_split = true },
 	cursor = { no_hardware_cursors = true },
   misc = {
-    background_color = "rgb(000000)",
+    background_color = "rgb(15181c)",
     disable_hyprland_logo = true,
     force_default_wallpaper = 0,
     focus_on_activate = true,

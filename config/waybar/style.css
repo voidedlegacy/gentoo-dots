@@ -1,18 +1,18 @@
-/* Floating "islands" theme — same base16 palette as before */
-@define-color bg       rgba(16, 16, 16, 0.82);
-@define-color surface  #1c1c1c;
-@define-color border   rgba(255, 255, 255, 0.06);
-@define-color fg       #d0d0d0;
-@define-color dim      #505050;
-@define-color green    #88bb88;
-@define-color blue     #7cafc2;
-@define-color yellow   #f7ca88;
-@define-color purple   #ba8baf;
-@define-color cyan     #86c1b9;
-@define-color red      #ab4642;
+/* Floating "islands" theme — Mistwood palette */
+@define-color bg       rgba(21, 24, 28, 0.80);
+@define-color surface  #1e2228;
+@define-color border   rgba(159, 176, 124, 0.18);
+@define-color fg       #d6d8cc;
+@define-color dim      #5c6470;
+@define-color green    #9fb07c;
+@define-color blue     #85a3b3;
+@define-color yellow   #d4c48a;
+@define-color purple   #a991a8;
+@define-color cyan     #8fb8a8;
+@define-color red      #c8796b;
 
 * {
-  font-family: "Maple Mono NF";
+  font-family: "GeistMono Nerd Font Propo", "Maple Mono NF";
   font-size: 14px;
   font-weight: 600;
   border: none;
@@ -100,7 +100,7 @@ window#waybar.empty #window { background: transparent; border: none; box-shadow:
 }
 #custom-power:hover {
   background: @red;
-  color: #101010;
+  color: #15181c;
 }
 
 @keyframes blink {

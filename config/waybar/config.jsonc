@@ -84,9 +84,9 @@
     "calendar": {
       "mode": "month",
       "format": {
-        "months": "<span color='#f7ca88'><b>{}</b></span>",
-        "weekdays": "<span color='#7cafc2'><b>{}</b></span>",
-        "today": "<span color='#88bb88'><b><u>{}</u></b></span>"
+        "months": "<span color='#d4c48a'><b>{}</b></span>",
+        "weekdays": "<span color='#85a3b3'><b>{}</b></span>",
+        "today": "<span color='#9fb07c'><b><u>{}</u></b></span>"
       }
     }
   },
