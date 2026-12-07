@@ -1,15 +1,15 @@
-/* Floating "islands" theme — Tokyo Night palette */
+/* Floating "islands" theme — bark palette */
 @define-color bg       rgba(26, 27, 38, 0.82);
-@define-color surface  #1f2335;
-@define-color border   rgba(122, 162, 247, 0.20);
-@define-color fg       #c0caf5;
-@define-color dim      #565f89;
-@define-color green    #9ece6a;
-@define-color blue     #7aa2f7;
-@define-color yellow   #e0af68;
-@define-color purple   #bb9af7;
-@define-color cyan     #7dcfff;
-@define-color red      #f7768e;
+@define-color surface  #202020;
+@define-color border   rgba(124, 175, 194, 0.20);
+@define-color fg       #d0d0d0;
+@define-color dim      #505050;
+@define-color green    #a1b56c;
+@define-color blue     #7cafc2;
+@define-color yellow   #f7ca88;
+@define-color purple   #ba8baf;
+@define-color cyan     #86c1b9;
+@define-color red      #ab4642;
 
 * {
   font-family: "GeistMono Nerd Font Propo", "Maple Mono NF";
@@ -100,7 +100,7 @@ window#waybar.empty #window { background: transparent; border: none; box-shadow:
 }
 #custom-power:hover {
   background: @red;
-  color: #1a1b26;
+  color: #101010;
 }
 
 @keyframes blink {
