@@ -3,7 +3,7 @@
 ---------------------------------
 
 local dashboard = require("dashboard") -- loaded first so its startup timer is honest
-vim.cmd.colorscheme("tokyonight")
+vim.cmd.colorscheme("bark")
 
 -- ui
 vim.o.scrolloff = 10

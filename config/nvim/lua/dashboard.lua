@@ -32,6 +32,21 @@ for c in ("md"):gmatch(".") do shade[c] = "DashboardArtMid" end
 for c in ("hy"):gmatch(".") do shade[c] = "DashboardArtLow" end
 for c in ("so+/:-.`"):gmatch(".") do shade[c] = "DashboardArtEdge" end
 
+-- compact swirl for short or narrow windows (the big one needs ~30 rows)
+local art_small = {
+	[==[ _-----_   ]==],
+	[==[(       \  ]==],
+	[==[\    0   \ ]==],
+	[==[ \        )]==],
+	[==[ /      _/ ]==],
+	[==[(     _-   ]==],
+	[==[\____-     ]==],
+}
+local shade_small = {}
+for c in ("0"):gmatch(".") do shade_small[c] = "DashboardArtHi" end
+for c in ("()\\/"):gmatch(".") do shade_small[c] = "DashboardArtMid" end
+for c in ("_-"):gmatch(".") do shade_small[c] = "DashboardArtLow" end
+
 local actions = {
 	{ key = "f", icon = "󰈞", label = "find file", cmd = "Pick files" },
 	{ key = "r", icon = "󰋚", label = "recent", cmd = "lua MiniExtra.pickers.oldfiles()" },
@@ -68,9 +83,21 @@ end
 local function render(buf, win)
 	local width = vim.api.nvim_win_get_width(win)
 	local height = vim.api.nvim_win_get_height(win)
-	local art_w = 0
-	for _, l in ipairs(art) do art_w = math.max(art_w, vim.fn.strdisplaywidth(l)) end
-	local show_art = width >= art_w + 2 and height >= #art + 12
+	-- menu + title + footer take 10 rows; pick the biggest art that still fits
+	local function fits(a)
+		local w = 0
+		for _, l in ipairs(a) do w = math.max(w, vim.fn.strdisplaywidth(l)) end
+		return width >= w + 2 and height >= #a + 11, w
+	end
+	local art, shade, art_w = art, shade, 0
+	local ok, w = fits(art)
+	if ok then
+		art_w = w
+	else
+		ok, w = fits(art_small)
+		if ok then art, shade, art_w = art_small, shade_small, w end
+	end
+	local show_art = ok
 
 	local lines, marks = {}, {}
 	local function add(text, hls)

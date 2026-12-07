@@ -36,13 +36,13 @@ hl.on("hyprland.start", function()
   hl.exec_cmd("/usr/libexec/hyprpolkitagent")
   hl.exec_cmd("dbus-update-activation-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
   hl.exec_cmd("waybar")
-  hl.exec_cmd("swaybg -m fill -i ~/Pictures/tokyonight-wall.png")
+  hl.exec_cmd([[swaybg -m fill -i "$HOME/Pictures/wallpapers/bark/familiar_sky_bark.png"]])
   hl.exec_cmd("mako")
   hl.exec_cmd("hyprctl setcursor macOS 24")
 end)
 
 ---------------------------------------------------------------------------
--- LOOK (Tokyo Night; matched to ~/Pictures/tokyonight-wall.png)
+-- LOOK (bark; matched to ~/Pictures/wallpapers/bark/familiar_sky_bark.png)
 ---------------------------------------------------------------------------
 hl.config({
   general = {
@@ -50,8 +50,8 @@ hl.config({
     gaps_out = 10,
     border_size = 2,
     col = {
-      active_border = { colors = { "rgb(7aa2f7)", "rgb(bb9af7)" }, angle = 45 },
-      inactive_border = "rgba(292e42cc)",
+      active_border = { colors = { "rgb(7cafc2)", "rgb(ba8baf)" }, angle = 45 },
+      inactive_border = "rgba(2b2b2bcc)",
     },
     layout = "dwindle",
     resize_on_border = true,
@@ -62,12 +62,12 @@ hl.config({
       enabled = true, size = 5, passes = 2,
       noise = 0.02, brightness = 0.9, contrast = 0.9,
     },
-    shadow = { enabled = true, range = 18, render_power = 3, color = "rgba(0b0c11aa)" },
+    shadow = { enabled = true, range = 18, render_power = 3, color = "rgba(000000aa)" },
   },
   dwindle = { preserve_split = true },
 	cursor = { no_hardware_cursors = true },
   misc = {
-    background_color = "rgb(1a1b26)",
+    background_color = "rgb(101010)",
     disable_hyprland_logo = true,
     force_default_wallpaper = 0,
     focus_on_activate = true,
